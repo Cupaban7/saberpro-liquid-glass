@@ -1,0 +1,8 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Dashboard Docente</title><link rel="stylesheet" th:href="@{/css/styles.css}"></head>
+<body><div class="app-shell"><div th:replace="~{fragments/sidebar :: menu('dashboard', ${rolActual})}"></div><main class="content">
+<header class="topbar"><div><span class="kicker">Docente</span><h1>Consulta académica</h1><p>Consulta resultados por facultad, por cédula, informes y beneficios.</p></div><div class="user-pill" th:text="${usuarioActual + ' · ' + rolActual}"></div></header>
+<section class="kpi-grid"><div class="glass-card"><span class="kpi-label">Promedio global</span><strong class="kpi-value" th:text="${promedio}">0</strong></div><div class="glass-card"><span class="kpi-label">Presentados</span><strong class="kpi-value" th:text="${presentados}">0</strong></div><div class="glass-card"><span class="kpi-label">Anulados</span><strong class="kpi-value" th:text="${anulados}">0</strong></div><div class="glass-card"><span class="kpi-label">Beneficios</span><strong class="kpi-value" th:text="${conBeneficio}">0</strong></div></section>
+<section class="card-grid"><a class="glass-card" th:href="@{/docente/reportes}"><h2>Buscar resultados</h2><p>Filtros por facultad o cédula.</p></a><a class="glass-card" th:href="@{/docente/informes/beneficios}"><h2>Informe beneficios</h2><p>Estudiantes destacados por resolución.</p></a><a class="glass-card" th:href="@{/beneficios/resolucion}"><h2>Resolución</h2><p>Beneficios Tecnología e Ingeniería.</p></a></section>
+</main></div><script th:src="@{/js/app.js}"></script></body></html>

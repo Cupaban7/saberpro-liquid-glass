@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estudiantes</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<div class="app-shell">
+    <div th:replace="~{fragments/sidebar :: menu('estudiantes', ${rolActual})}"></div>
+    <main class="content">
+        <header class="topbar">
+            <div>
+                <span class="kicker">Coordinación</span>
+                <h1>CRUD Alumnos</h1>
+                <p>Gestión total y única de alumnos Saber Pro. Coordinación crea alumnos, aprueba el proceso y registra los resultados oficiales.</p>
+            </div>
+            <a class="btn" th:href="@{/coordinacion/estudiantes/nuevo}">+ Nuevo alumno</a>
+        </header>
+
+        <div th:if="${param.resultadoGuardado}" class="alert">Resultado Saber Pro guardado correctamente.</div>
+
+        <section class="glass-card table-card">
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                    <tr>
+                        <th>Documento</th>
+                        <th>Nombre</th>
+                        <th>Registro</th>
+                        <th>Acceso estudiante</th>
+                        <th>Programa</th>
+                        <th>Aprobado</th>
+                        <th>Resultado</th>
+                        <th>Pago</th>
+                        <th>Acciones</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="e : ${estudiantes}">
+                        <td th:text="${e.tipoDocumento + ' ' + e.numeroDocumento}"></td>
+                        <td th:text="${e.nombreCompleto()}"></td>
+                        <td th:text="${e.numeroRegistro}"></td>
+                        <td>
+                            <span class="login-data" th:text="${'Usuario: ' + e.numeroDocumento}"></span>
+                            <span class="login-data" th:text="${'Clave: ' + e.claveAcceso}"></span>
+                        </td>
+                        <td th:text="${e.programa}"></td>
+                        <td><span class="badge" th:classappend="${e.aprobadoSaberPro ? 'success' : 'warning'}" th:text="${e.aprobadoSaberPro ? 'Aprobado' : 'Pendiente'}"></span></td>
+                        <td>
+                            <span class="badge" th:classappend="${resultadoRepository.findByEstudianteId(e.id).isPresent() ? 'success' : 'warning'}" th:text="${resultadoRepository.findByEstudianteId(e.id).isPresent() ? 'Registrado' : 'Sin registrar'}"></span>
+                        </td>
+                        <td th:text="${e.comprobantePago != null ? e.comprobantePago : 'Sin pago'}"></td>
+                        <td>
+                            <div class="actions">
+                                <a class="btn secondary" th:href="@{/coordinacion/estudiantes/editar/{id}(id=${e.id})}">Editar</a>
+                                <a class="btn success" th:href="@{/coordinacion/estudiantes/aprobar/{id}(id=${e.id})}">Aprobar</a>
+                                <a class="btn" th:href="@{/coordinacion/estudiantes/resultado/{id}(id=${e.id})}">Registrar resultado</a>
+                                <a class="btn danger" th:href="@{/coordinacion/estudiantes/eliminar/{id}(id=${e.id})}">Eliminar</a>
+                            </div>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+</div>
+<script th:src="@{/js/app.js}"></script>
+</body>
+</html>

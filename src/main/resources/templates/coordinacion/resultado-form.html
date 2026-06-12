@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registrar Resultado Saber Pro</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<div class="app-shell">
+    <div th:replace="~{fragments/sidebar :: menu('estudiantes', ${rolActual})}"></div>
+    <main class="content">
+        <header class="topbar">
+            <div>
+                <span class="kicker">Coordinación</span>
+                <h1>Registrar resultado Saber Pro</h1>
+                <p>Coordinación registra los puntajes de cada módulo. El sistema calcula automáticamente el puntaje global en escala de 0 a 300 con las competencias genéricas.</p>
+            </div>
+            <a class="btn secondary" th:href="@{/coordinacion/estudiantes}">Volver</a>
+        </header>
+
+        <section class="glass-card result-summary-card">
+            <div class="detail-grid">
+                <div class="metric">
+                    <strong th:text="${estudiante.nombreCompleto()}">Estudiante</strong>
+                    <span>Alumno</span>
+                </div>
+                <div class="metric">
+                    <strong th:text="${estudiante.numeroDocumento}">Documento</strong>
+                    <span>Documento</span>
+                </div>
+                <div class="metric">
+                    <strong th:text="${estudiante.numeroRegistro}">Registro</strong>
+                    <span>Número de registro</span>
+                </div>
+                <div class="metric calculated-score-box">
+                    <strong id="puntajeGlobalPreview"
+                            th:text="${resultado.puntajeGlobal != null ? resultado.puntajeGlobal : 'Automático'}">Automático</strong>
+                    <span>Puntaje global calculado</span>
+                </div>
+            </div>
+            <p class="score-note">
+                El puntaje global se calcula como el promedio aproximado de Comunicación Escrita, Razonamiento Cuantitativo,
+                Lectura Crítica, Competencias Ciudadanas e Inglés. Su valor máximo es 300. Los módulos específicos quedan como información adicional.
+            </p>
+        </section>
+
+        <section class="glass-card">
+            <form th:action="@{/coordinacion/estudiantes/resultado/guardar}" th:object="${resultado}" method="post" class="form-grid score-form">
+                <input type="hidden" th:field="*{id}">
+                <input type="hidden" name="estudianteId" th:value="${estudiante.id}">
+
+                <div class="form-group">
+                    <label>Número de registro</label>
+                    <input type="text" th:value="${estudiante.numeroRegistro}" disabled>
+                </div>
+
+                <div class="form-group">
+                    <label>Fecha del resultado</label>
+                    <input type="date" th:field="*{fechaRegistro}" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Estado</label>
+                    <select th:field="*{estado}" required>
+                        <option value="PRESENTADO">PRESENTADO</option>
+                        <option value="PENDIENTE">PENDIENTE</option>
+                        <option value="ANULADO">ANULADO</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Puntaje global</label>
+                    <input type="text" value="Se calcula automáticamente" disabled>
+                </div>
+
+                <div class="full score-section-title">
+                    <h2>Competencias genéricas</h2>
+                    <p>Estos puntajes van de 0 a 300 y son los que se usan para calcular el puntaje global.</p>
+                </div>
+
+                <div class="form-group">
+                    <label>Comunicación escrita</label>
+                    <input class="global-score-input" type="number" min="0" max="300" th:field="*{comunicacionEscrita}" placeholder="0 a 300">
+                </div>
+                <div class="form-group">
+                    <label>Nivel comunicación</label>
+                    <select th:field="*{nivelComunicacion}">
+                        <option value="">Automático</option>
+                        <option value="Nivel 1">Nivel 1</option>
+                        <option value="Nivel 2">Nivel 2</option>
+                        <option value="Nivel 3">Nivel 3</option>
+                        <option value="Nivel 4">Nivel 4</option>
+                        <option value="Sin nivel">Sin nivel</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Razonamiento cuantitativo</label>
+                    <input class="global-score-input" type="number" min="0" max="300" th:field="*{razonamientoCuantitativo}" placeholder="0 a 300">
+                </div>
+                <div class="form-group">
+                    <label>Nivel razonamiento</label>
+                    <select th:field="*{nivelRazonamiento}">
+                        <option value="">Automático</option>
+                        <option value="Nivel 1">Nivel 1</option>
+                        <option value="Nivel 2">Nivel 2</option>
+                        <option value="Nivel 3">Nivel 3</option>
+                        <option value="Nivel 4">Nivel 4</option>
+                        <option value="Sin nivel">Sin nivel</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Lectura crítica</label>
+                    <input class="global-score-input" type="number" min="0" max="300" th:field="*{lecturaCritica}" placeholder="0 a 300">
+                </div>
+                <div class="form-group">
+                    <label>Nivel lectura</label>
+                    <select th:field="*{nivelLectura}">
+                        <option value="">Automático</option>
+                        <option value="Nivel 1">Nivel 1</option>
+                        <option value="Nivel 2">Nivel 2</option>
+                        <option value="Nivel 3">Nivel 3</option>
+                        <option value="Nivel 4">Nivel 4</option>
+                        <option value="Sin nivel">Sin nivel</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Competencias ciudadanas</label>
+                    <input class="global-score-input" type="number" min="0" max="300" th:field="*{competenciasCiudadanas}" placeholder="0 a 300">
+                </div>
+                <div class="form-group">
+                    <label>Nivel competencias</label>
+                    <select th:field="*{nivelCompetencias}">
+                        <option value="">Automático</option>
+                        <option value="Nivel 1">Nivel 1</option>
+                        <option value="Nivel 2">Nivel 2</option>
+                        <option value="Nivel 3">Nivel 3</option>
+                        <option value="Nivel 4">Nivel 4</option>
+                        <option value="Sin nivel">Sin nivel</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Inglés</label>
+                    <input class="global-score-input" type="number" min="0" max="300" th:field="*{ingles}" placeholder="0 a 300">
+                </div>
+                <div class="form-group">
+                    <label>Marco común inglés</label>
+                    <select th:field="*{nivelInglesMarco}">
+                        <option value="">Automático</option>
+                        <option value="A-">A-</option>
+                        <option value="A1">A1</option>
+                        <option value="A2">A2</option>
+                        <option value="B1">B1</option>
+                        <option value="B2">B2</option>
+                        <option value="Sin nivel">Sin nivel</option>
+                    </select>
+                </div>
+
+                <div class="full score-section-title">
+                    <h2>Competencias específicas</h2>
+                    <p>También van de 0 a 300, pero no se usan para calcular el puntaje global.</p>
+                </div>
+
+                <div class="form-group">
+                    <label>Formulación de proyectos</label>
+                    <input type="number" min="0" max="300" th:field="*{formulacionProyectos}" placeholder="0 a 300">
+                </div>
+                <div class="form-group">
+                    <label>Nivel formulación</label>
+                    <select th:field="*{nivelFormulacion}">
+                        <option value="">Automático</option>
+                        <option value="Nivel 1">Nivel 1</option>
+                        <option value="Nivel 2">Nivel 2</option>
+                        <option value="Nivel 3">Nivel 3</option>
+                        <option value="Nivel 4">Nivel 4</option>
+                        <option value="Sin nivel">Sin nivel</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Pensamiento científico</label>
+                    <input type="number" min="0" max="300" th:field="*{pensamientoCientifico}" placeholder="0 a 300">
+                </div>
+                <div class="form-group">
+                    <label>Nivel pensamiento</label>
+                    <select th:field="*{nivelPensamiento}">
+                        <option value="">Automático</option>
+                        <option value="Nivel 1">Nivel 1</option>
+                        <option value="Nivel 2">Nivel 2</option>
+                        <option value="Nivel 3">Nivel 3</option>
+                        <option value="Nivel 4">Nivel 4</option>
+                        <option value="Sin nivel">Sin nivel</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Diseño de software</label>
+                    <input type="number" min="0" max="300" th:field="*{disenoSoftware}" placeholder="0 a 300">
+                </div>
+                <div class="form-group">
+                    <label>Nivel diseño</label>
+                    <select th:field="*{nivelDiseno}">
+                        <option value="">Automático</option>
+                        <option value="Nivel 1">Nivel 1</option>
+                        <option value="Nivel 2">Nivel 2</option>
+                        <option value="Nivel 3">Nivel 3</option>
+                        <option value="Nivel 4">Nivel 4</option>
+                        <option value="Sin nivel">Sin nivel</option>
+                    </select>
+                </div>
+
+                <div class="full actions form-actions">
+                    <button type="submit">Guardar resultado</button>
+                    <a class="btn secondary" th:href="@{/coordinacion/estudiantes}">Cancelar</a>
+                </div>
+            </form>
+        </section>
+    </main>
+</div>
+<script th:src="@{/js/app.js}"></script>
+</body>
+</html>

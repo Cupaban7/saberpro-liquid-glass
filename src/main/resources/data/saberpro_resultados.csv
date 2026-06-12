@@ -1,0 +1,37 @@
+tipoDocumento;numeroDocumento;primerApellido;segundoApellido;primerNombre;segundoNombre;correo;telefono;numeroRegistro;puntajeGlobal;nivelGlobal;comunicacionEscrita;nivelComunicacion;razonamientoCuantitativo;nivelRazonamiento;lecturaCritica;nivelLectura;competenciasCiudadanas;nivelCompetencias;ingles;nivelIngles;formulacionProyectos;nivelFormulacion;pensamientoCientifico;nivelPensamiento;disenoSoftware;nivelDiseno;nivelInglesMarco
+CC;;BARBOSA;;;;;;EK20183007722;200;Nivel 4;128;Nivel 2;182;Nivel 3;202;Nivel 4;206;Nivel 4;183;Nivel 3;185;Nivel 3;160;Nivel 3;197;Nivel 4;B1
+CC;;QUINTERO;;;;;;EK20183140703;165;Nivel 3;125;Nivel 1;151;Nivel 2;179;Nivel 3;163;Nivel 3;205;Nivel 4;182;Nivel 3;144;Nivel 2;136;Nivel 2;B2
+CC;;PARRA;;;;;;EK20183040545;164;Nivel 3;159;Nivel 3;172;Nivel 3;182;Nivel 3;142;Nivel 2;165;Nivel 3;167;Nivel 3;132;Nivel 2;148;Nivel 2;A2
+CC;;ANAYA;;;;;;EK20183025381;160;Nivel 3;146;Nivel 2;199;Nivel 4;157;Nivel 3;149;Nivel 2;147;Nivel 2;174;Nivel 3;127;Nivel 2;171;Nivel 3;A2
+CC;;FLOR;;;;;;EK20183025335;160;Nivel 3;198;Nivel 4;153;Nivel 2;147;Nivel 2;157;Nivel 3;146;Nivel 2;168;Nivel 3;114;Nivel 1;160;Nivel 3;A2
+CC;;GARCIA;;;;;;EK20183122648;157;Nivel 3;179;Nivel 3;172;Nivel 3;158;Nivel 3;140;Nivel 2;136;Nivel 2;128;Nivel 2;121;Nivel 1;142;Nivel 2;A1
+CC;;MANOSALVA;;;;;;EK20183064605;153;Nivel 2;115;Nivel 1;152;Nivel 2;159;Nivel 3;172;Nivel 3;165;Nivel 3;142;Nivel 2;118;Nivel 1;119;Nivel 1;A2
+CC;;MENDOZA;;;;;;EK20183187351;151;Nivel 2;132;Nivel 2;123;Nivel 1;125;Nivel 1;169;Nivel 3;204;Nivel 4;173;Nivel 3;127;Nivel 2;171;Nivel 3;B2
+CC;;BELTRAN;;;;;;EK20183233820;150;Nivel 2;86;Nivel 1;187;Nivel 3;160;Nivel 3;171;Nivel 3;148;Nivel 2;162;Nivel 3;125;Nivel 1;142;Nivel 2;A2
+CC;;SANTAMARIA;;;;;;EK20183030016;150;Nivel 2;175;Nivel 3;149;Nivel 2;145;Nivel 2;158;Nivel 3;125;Nivel 1;162;Nivel 3;76;Nivel 1;125;Nivel 1;A1
+CC;;SANCHEZ;;;;;;EK20183047073;149;Nivel 2;209;Nivel 4;143;Nivel 2;117;Nivel 1;129;Nivel 2;147;Nivel 2;137;Nivel 2;125;Nivel 1;136;Nivel 2;A2
+CC;;ROMERO;;;;;;EK20183236451;146;Nivel 2;93;Nivel 1;183;Nivel 3;155;Nivel 2;164;Nivel 3;133;Nivel 2;174;Nivel 3;130;Nivel 2;154;Nivel 2;A1
+CC;;LUNA;;;;;;EK20183041714;141;Nivel 2;125;Nivel 1;157;Nivel 3;138;Nivel 2;135;Nivel 2;152;Nivel 2;176;Nivel 3;128;Nivel 2;165;Nivel 3;A2
+CC;;TRIANA;;;;;;EK20183187801;141;Nivel 2;150;Nivel 2;136;Nivel 2;145;Nivel 2;150;Nivel 2;126;Nivel 2;148;Nivel 2;129;Nivel 2;131;Nivel 2;A1
+CC;;SUAREZ;;;;;;EK20183176566;140;Nivel 2;128;Nivel 2;146;Nivel 2;146;Nivel 2;132;Nivel 2;147;Nivel 2;130;Nivel 2;110;Nivel 1;125;Nivel 1;A2
+CC;;GARCIA;;;;;;EK20183204427;139;Nivel 2;129;Nivel 2;138;Nivel 2;148;Nivel 2;146;Nivel 2;135;Nivel 2;109;Nivel 1;107;Nivel 1;131;Nivel 2;A1
+CC;;PINZON;;;;;;EK20183196280;138;Nivel 2;153;Nivel 2;123;Nivel 1;127;Nivel 2;147;Nivel 2;140;Nivel 2;145;Nivel 2;143;Nivel 2;160;Nivel 3;A1
+CC;;JAIMES;;;;;;EK20183173799;137;Nivel 2;166;Nivel 3;157;Nivel 3;124;Nivel 1;100;Nivel 1;140;Nivel 2;100;Nivel 1;105;Nivel 1;113;Nivel 1;A1
+CC;;NIÑO;;;;;;EK20183009565;134;Nivel 2;165;Nivel 3;137;Nivel 2;136;Nivel 2;118;Nivel 1;116;Nivel 1;146;Nivel 2;122;Nivel 1;154;Nivel 2;A0
+CC;;FABIAN;;;;;;EK20183117756;133;Nivel 2;139;Nivel 2;93;Nivel 1;168;Nivel 3;150;Nivel 2;114;Nivel 1;102;Nivel 1;123;Nivel 1;94;Nivel 1;A0
+CC;;HERNANDEZ;;;;;;EK20183044579;132;Nivel 2;116;Nivel 1;166;Nivel 3;136;Nivel 2;104;Nivel 1;140;Nivel 2;158;Nivel 3;125;Nivel 1;154;Nivel 2;A1
+CC;;LARIOS;;;;;;EK20183045760;131;Nivel 2;149;Nivel 2;123;Nivel 1;129;Nivel 2;121;Nivel 1;131;Nivel 2;101;Nivel 1;102;Nivel 1;165;Nivel 3;A1
+CC;;CALDERON;;;;;;EK20183034044;130;Nivel 2;127;Nivel 2;147;Nivel 2;134;Nivel 2;111;Nivel 1;131;Nivel 2;65;Nivel 1;112;Nivel 1;94;Nivel 1;A1
+CC;;VILLARREAL;;;;;;EK20183041521;129;Nivel 2;96;Nivel 1;162;Nivel 3;114;Nivel 1;131;Nivel 2;144;Nivel 2;122;Nivel 1;112;Nivel 1;131;Nivel 2;A1
+CC;;RESTREPO;;;;;;EK20183027436;126;Nivel 2;81;Nivel 1;134;Nivel 2;126;Nivel 2;149;Nivel 2;139;Nivel 2;127;Nivel 2;136;Nivel 2;142;Nivel 2;A1
+CC;;CACERES;;;;;;EK20183031592;125;Nivel 1;124;Nivel 1;135;Nivel 2;108;Nivel 1;92;Nivel 1;165;Nivel 3;132;Nivel 2;104;Nivel 1;131;Nivel 2;A2
+CC;;TABARES;;;;;;EK20183004153;124;Nivel 1;131;Nivel 2;131;Nivel 2;107;Nivel 1;88;Nivel 1;162;Nivel 3;136;Nivel 2;112;Nivel 1;148;Nivel 2;A2
+CC;;NARANJO;;;;;;EK20183030783;122;Nivel 1;166;Nivel 3;113;Nivel 1;113;Nivel 1;112;Nivel 1;106;Nivel 1;135;Nivel 2;117;Nivel 1;119;Nivel 1;A0
+CC;;PRADA;;;;;;EK20183024754;122;Nivel 1;119;Nivel 1;125;Nivel 1;137;Nivel 2;107;Nivel 1;123;Nivel 1;83;Nivel 1;104;Nivel 1;119;Nivel 1;A1
+CC;;VARGAS;;;;;;EK20183186200;114;Nivel 1;95;Nivel 1;120;Nivel 1;151;Nivel 2;86;Nivel 1;119;Nivel 1;149;Nivel 2;103;Nivel 1;119;Nivel 1;A0
+CC;;TORRES;;;;;;EK20183182410;113;Nivel 1;109;Nivel 1;105;Nivel 1;104;Nivel 1;103;Nivel 1;142;Nivel 2;102;Nivel 1;135;Nivel 2;80;Nivel 1;A1
+CC;;ORTIZ;;;;;;EK20183213735;107;Nivel 1;128;Nivel 2;81;Nivel 1;107;Nivel 1;102;Nivel 1;119;Nivel 1;130;Nivel 2;111;Nivel 1;125;Nivel 1;A0
+CC;;VILLAMIZAR;;;;;;EK20183065220;106;Nivel 1;134;Nivel 2;96;Nivel 1;92;Nivel 1;110;Nivel 1;97;Nivel 1;83;Nivel 1;107;Nivel 1;119;Nivel 1;A0
+CC;;RESTREPO;;;;;;EK20183028123;96;Nivel 1;0;Nivel 1;117;Nivel 1;122;Nivel 1;105;Nivel 1;137;Nivel 2;157;Nivel 3;96;Nivel 1;131;Nivel 2;A1
+CC;;HIGUERA;;;;;;EK20183207870;ANULADO;;;;;;;;;;;;;;;;;;
+CC;;MATIZ;;;;;;EK20183144329;ANULADO;;;;;;;;;;;;;;;;;;

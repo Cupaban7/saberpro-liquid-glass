@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resolución Beneficios</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<div class="app-shell">
+    <div th:replace="~{fragments/sidebar :: menu('resolucion', ${rolActual})}"></div>
+    <main class="content">
+        <header class="topbar">
+            <div>
+                <span class="kicker">Resolución</span>
+                <h1>Beneficios por puntaje Saber Pro</h1>
+                <p>La escala del puntaje global va de 0 a 300. Los beneficios se asignan por rangos de puntaje global.</p>
+            </div>
+        </header>
+
+        <section class="glass-card">
+            <h2>Resolución institucional de beneficios académicos</h2>
+            <p>
+                La institución reconoce el desempeño sobresaliente de los estudiantes que presentan la prueba Saber Pro.
+                Los beneficios se asignan según el puntaje global obtenido y el estado PRESENTADO del resultado.
+            </p>
+
+            <div class="card-grid">
+                <div class="glass-card" th:each="b : ${beneficios}">
+                    <span class="badge success" th:text="${'Puntaje global: ' + b.rangoPuntaje}"></span>
+                    <h2 th:text="${b.nombre}"></h2>
+                    <p th:text="${b.descripcion}"></p>
+                </div>
+            </div>
+
+            <h2 style="margin-top:24px;">Criterios generales</h2>
+            <p>
+                1. El resultado debe estar en estado PRESENTADO.
+                2. El puntaje global se calcula automáticamente sobre las competencias genéricas y tiene escala de 0 a 300.
+                3. El sistema aplica un solo beneficio según el rango donde quede el puntaje global.
+                4. Coordinación puede consultar el informe de beneficios para validar estudiantes candidatos.
+            </p>
+        </section>
+    </main>
+</div>
+<script th:src="@{/js/app.js}"></script>
+</body>
+</html>
